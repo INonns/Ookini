@@ -1,24 +1,23 @@
-function calcularPrecio(precioUnitario, cantidad) {
-    const total = precioUnitario * cantidad;
-    return total;
-}
+const navButtons = document.querySelectorAll('.nav-btn');
+const views = document.querySelectorAll('.view');
 
-function puedoReservar(tazasDisponibles) {
-    return tazasDisponibles > 0;
-}
+navButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        //Reiniciar todos los botones y vistas
+        navButtons.forEach(btn => {btn.classList.remove('active')});
+        views.forEach(view => {view.classList.remove('active-view')});
 
-const botonReservar = document.querySelector("#boton-reservar");
-const contadorTazas = document.querySelector("#contador-tazas");
+        //Activar el boton presionado
+        button.classList.add('active');
 
-botonReservar.addEventListener("click", () => {
-    const tazasActuales = Number(contadorTazas.textContent);
+        //Encontrar la vista elegida y mostrarla
+        const targetId = button.getAttribute('data-target');
+        document.getElementById(targetId).classList.add('active-view');
 
-    if (puedoReservar(tazasActuales)) {
-        contadorTazas.textContent = tazasActuales - 1;
-        console.log("Reserva registrada")
-    } else {
-        botonReservar.textContent = "Sin Cupos"
-        botonReservar.disabled = true;
-        console.log("No hay cupos disponibles")
-    }
+        //Subir al tope del contenedor con la vista nueva
+        const main = document.querySelector('main');
+        if (main) {
+            main.scrollTop = 0;
+        }
+    });
 });

@@ -1,66 +1,57 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display&display=swap');
 
 body {
-    background-color: #dad7cd;
-    font-family: "Playfair Display", serif;
-    color: #344e41;
+    overflow: hidden;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-h1 {
-    font-family: Georgia, serif;
-    color: #3a5a40;
-    font-size: 2.5rem;
+header, footer {
+    display: flex;
+    z-index: 10;
+    flex-shrink: 0;
 }
 
 header {
-    padding: 1.5rem 2rem;
-    border-bottom: 1px solid #344e41;
+    border-bottom: 2px solid black;
 }
 
-nav a {
-    color: #3a5a40;
-}
-
-main, footer {
-    padding: 1rem 2rem;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.metodo-titulo {
-    font-size: 1.1rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 0.25rem;
-    color: #588157;
-}
-
-.precio {
-    font-weight: bold;
-    color: #588157;
-}
-
-#reservas {
+main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.75rem;
+    flex-direction: column;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
 }
 
-#contador-tazas {
-    font-size: 1.5rem;
+section {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    padding: 2rem;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    border: 2px solid blue;
+}
+
+.view {
+    display: none;
+}
+
+.view.active-view {
+    display: contents;
+}
+
+footer {
+    border-top: 2px solid black;
+    scroll-snap-align: end;
+}
+
+.nav-btn.active {
     font-weight: bold;
-    color: #588157;
+    border: 2px solid brown;
 }
 
-#boton-reservar {
-    display: block;
-    margin-top: 1rem;
-    padding: 0.5rem 1.25rem;
-    background-color: #588157;
-    color: #dad7cd;
-    border: none;
-    font-family: Georgia, serif;
-    font-size: 1rem;
-    cursor: pointer;
-}
