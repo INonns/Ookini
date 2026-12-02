@@ -37,21 +37,3 @@ section {
     border: 2px solid blue;
 }
 
-.view {
-    display: none;
-}
-
-.view.active-view {
-    display: contents;
-}
-
-footer {
-    border-top: 2px solid black;
-    scroll-snap-align: end;
-}
-
-.nav-btn.active {
-    font-weight: bold;
-    border: 2px solid brown;
-}
-
